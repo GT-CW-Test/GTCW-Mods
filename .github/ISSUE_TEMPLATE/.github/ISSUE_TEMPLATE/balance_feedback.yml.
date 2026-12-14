@@ -1,0 +1,80 @@
+name: Balance or price suggestion
+description: Something seems too strong, too weak, too cheap or too expensive in Custom Battles
+title: "[Balance] "
+labels: ["balance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prices and strengths are still being tuned, and player experience helps a lot.
+        One battle is weak evidence (results vary a lot from battle to battle), so please say how many battles you based this on.
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version
+      description: For example v0.1.0-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: presets
+    attributes:
+      label: Did you apply the balance numbers during install?
+      description: The prices were tuned with them. Without them, results will differ.
+      options:
+        - "Yes, all three files"
+        - "Some files were refused"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - A weapon (rifle, musket, carbine, gun)
+        - A unit type (infantry, cavalry, artillery)
+        - Officer / commander skill or price
+        - A perk or an officer item
+        - Training or experience level
+        - Flags or other extras with a price
+        - Ships or forts
+        - Overall army size for the budget
+        - The AI (how it fought)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Which exact item?
+      description: Name it as the game shows it, for example "Springfield Rifle" or "Brigade commander".
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: It seems
+      options:
+        - Too strong for its price
+        - Too weak for its price
+        - Too expensive
+        - Too cheap
+        - Wrong in some other way
+    validations:
+      required: true
+  - type: textarea
+    id: battles
+    attributes:
+      label: What did you see?
+      description: |
+        Map, budget, armies' nations, who won, how the item behaved. If you tried it several times, say how many battles and the results.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you change?
+      description: Optional. A number, a direction, or just "feels about 20% too cheap".
+    validations:
+      required: false
