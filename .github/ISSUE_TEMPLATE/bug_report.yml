@@ -1,0 +1,91 @@
+name: Bug report
+description: Something broke, looked wrong, or did not work as described
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. Please read KNOWN_ISSUES.md first, then fill in what you can.
+        **Privacy:** log files contain your Windows user name inside folder paths. Before you paste or attach a log,
+        replace your user name with `USER` (search and replace in Notepad).
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version
+      description: For example v0.1.0-beta.3 (it is in the name of the zip you downloaded)
+    validations:
+      required: true
+  - type: input
+    id: game_build
+    attributes:
+      label: Game version / Steam build
+      description: Steam, right-click the game, Properties, Updates / Installed files. The tested build is 14703114.
+    validations:
+      required: true
+  - type: dropdown
+    id: bepinex
+    attributes:
+      label: BepInEx version
+      options:
+        - BepInEx 5, 64-bit (correct)
+        - Something else / not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: wl
+    attributes:
+      label: Do you own the "Whiskey and Lemons" add-on?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: presets
+    attributes:
+      label: Did you apply the balance numbers during install?
+      options:
+        - "Yes, all three files"
+        - "Some files were refused"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Map, armies, which button you pressed, how far into the battle. Numbered steps are ideal.
+    validations:
+      required: false
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: Paste the `[Error]` or `[Warning]` lines from `BepInEx\LogOutput.log`, or attach the file. Remove your Windows user name first.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: other
+    attributes:
+      label: Other mods installed
+      description: List any other mods or plug-ins in your game, and your antivirus if it blocked something.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before sending
+      options:
+        - label: I checked KNOWN_ISSUES.md and this is not listed.
+        - label: I removed my Windows user name and any personal details from anything I pasted.
